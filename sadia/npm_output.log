@@ -6,24 +6,10 @@
   - Local:        http://localhost:3000
 
  ✓ Starting...
- ✓ Ready in 2.1s
+ ✓ Ready in 2.6s
  ○ Compiling / ...
- ✓ Compiled / in 9s (732 modules)
-[2026-03-03T13:31:52.684Z]  @firebase/database: FIREBASE FATAL ERROR: Can't determine Firebase Database URL. Be sure to include  a Project ID when calling firebase.initializeApp().
- ⨯ Error: FIREBASE FATAL ERROR: Can't determine Firebase Database URL. Be sure to include  a Project ID when calling firebase.initializeApp().
-    at eval (./lib/firebase.ts:21:80)
-    at (ssr)/./lib/firebase.ts (/app/sadia/.next/server/app/page.js:250:1)
-    at __webpack_require__ (/app/sadia/.next/server/webpack-runtime.js:33:42)
-    at eval (./app/page.tsx:9:71)
-    at (ssr)/./app/page.tsx (/app/sadia/.next/server/app/page.js:206:1)
-    at Object.__webpack_require__ [as require] (/app/sadia/.next/server/webpack-runtime.js:33:42)
-digest: "4031933728"
- GET / 500 in 9973ms
- ✓ Compiled in 968ms (335 modules)
- ✓ Compiled in 452ms (700 modules)
- ✓ Compiled in 255ms (335 modules)
- ✓ Compiled / in 150ms (379 modules)
-[2026-03-03T13:33:07.264Z]  @firebase/database: FIREBASE FATAL ERROR: Can't determine Firebase Database URL. Be sure to include  a Project ID when calling firebase.initializeApp().
+ ✓ Compiled / in 11.6s (744 modules)
+[2026-03-03T21:32:08.424Z]  @firebase/database: FIREBASE FATAL ERROR: Can't determine Firebase Database URL. Be sure to include  a Project ID when calling firebase.initializeApp().
 Firebase database failed to initialize. Check environment variables. Error: FIREBASE FATAL ERROR: Can't determine Firebase Database URL. Be sure to include  a Project ID when calling firebase.initializeApp().
     at fatal (webpack-internal:///(ssr)/./node_modules/@firebase/database/dist/node-esm/index.node.esm.js:373:11)
     at repoManagerDatabaseFromApp (webpack-internal:///(ssr)/./node_modules/@firebase/database/dist/node-esm/index.node.esm.js:13578:13)
@@ -32,7 +18,7 @@ Firebase database failed to initialize. Check environment variables. Error: FIRE
     at Provider.getImmediate (webpack-internal:///(ssr)/./node_modules/@firebase/component/dist/esm/index.esm.js:134:29)
     at getDatabase (webpack-internal:///(ssr)/./node_modules/@firebase/database/dist/node-esm/index.node.esm.js:13725:93)
     at eval (webpack-internal:///(ssr)/./lib/firebase.ts:24:78)
-    at (ssr)/./lib/firebase.ts (/app/sadia/.next/server/app/page.js:250:1)
+    at (ssr)/./lib/firebase.ts (/app/sadia/.next/server/app/page.js:261:1)
     at __webpack_require__ (/app/sadia/.next/server/webpack-runtime.js:33:42)
     at eval (webpack-internal:///(ssr)/./app/page.tsx:9:71)
     at (ssr)/./app/page.tsx (/app/sadia/.next/server/app/page.js:206:1)
@@ -44,5 +30,38 @@ Firebase database failed to initialize. Check environment variables. Error: FIRE
     at /app/sadia/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:113607
     at /app/sadia/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:115358
     at t (/app/sadia/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:115581)
- GET / 200 in 430ms
-[?25h
+ GET / 200 in 12617ms
+ ✓ Compiled in 1107ms (341 modules)
+ ○ Compiling /api/chat ...
+ ✓ Compiled /api/chat in 6.6s (563 modules)
+Gemini API Error: SyntaxError: Unexpected end of JSON input
+    at JSON.parse (<anonymous>)
+    at parseJSONFromBytes (node:internal/deps/undici/undici:5852:19)
+    at successSteps (node:internal/deps/undici/undici:5833:27)
+    at consumeBody (node:internal/deps/undici/undici:5839:9)
+    at NextRequest.json (node:internal/deps/undici/undici:5779:18)
+    at POST (webpack-internal:///(rsc)/./app/api/chat/route.ts:12:48)
+    at /app/sadia/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57234
+    at /app/sadia/node_modules/next/dist/server/lib/trace/tracer.js:140:36
+    at NoopContextManager.with (/app/sadia/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+    at ContextAPI.with (/app/sadia/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+    at NoopTracer.startActiveSpan (/app/sadia/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18093)
+    at ProxyTracer.startActiveSpan (/app/sadia/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:18854)
+    at /app/sadia/node_modules/next/dist/server/lib/trace/tracer.js:122:103
+    at NoopContextManager.with (/app/sadia/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:7062)
+    at ContextAPI.with (/app/sadia/node_modules/next/dist/compiled/@opentelemetry/api/index.js:1:518)
+    at NextTracerImpl.trace (/app/sadia/node_modules/next/dist/server/lib/trace/tracer.js:122:28)
+    at /app/sadia/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:48896
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at Object.wrap (/app/sadia/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:40958)
+    at /app/sadia/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:47472
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at Object.wrap (/app/sadia/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:38293)
+    at /app/sadia/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:47434
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at eT.execute (/app/sadia/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46881)
+    at eT.handle (/app/sadia/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58771)
+    at doRender (/app/sadia/node_modules/next/dist/server/base-server.js:1366:60)
+    at cacheEntry.responseCache.get.routeKind (/app/sadia/node_modules/next/dist/server/base-server.js:1588:34)
+    at ResponseCache.get (/app/sadia/node_modules/next/dist/server/response-cache/index.js:49:26)
+    at DevServer.renderToResponseWithComponentsImpl (/app/sadia/node_modules/next/dist/server/base-server.js:1496:53)

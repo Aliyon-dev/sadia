@@ -15,7 +15,7 @@ const firebaseConfig = {
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
 // Handle case where config is empty (e.g. env vars not set during dev)
-let database;
+let database: ReturnType<typeof getDatabase> | undefined;
 try {
   database = getDatabase(app);
 } catch (error) {

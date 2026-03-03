@@ -44,7 +44,7 @@ export function HistoryChart({ historyData }: HistoryChartProps) {
     const recentData = dataPoints.slice(-20);
 
     const labels = recentData.map((d) => format(new Date(d.timestamp), 'HH:mm'));
-    const moistureData = recentData.map((d) => d.soil_moisture);
+    const moistureData = recentData.map((d) => d.moisture);
 
     return {
       labels,

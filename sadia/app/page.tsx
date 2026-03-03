@@ -7,13 +7,14 @@ import { SensorData, HistoryData } from '@/types';
 import { MetricCard } from '@/components/MetricCard';
 import { RecommendationPanel } from '@/components/RecommendationPanel';
 import { HistoryChart } from '@/components/HistoryChart';
+import { Chatbot } from '@/components/Chatbot';
 import { Droplets, Thermometer, CloudRain, Clock, Zap } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 
 export default function Dashboard() {
   const [liveData, setLiveData] = useState<SensorData | null>(null);
   const [historyData, setHistoryData] = useState<HistoryData | null>(null);
-  const [lastUpdated, setLastUpdated] = useState<string>('');
+  const [, setLastUpdated] = useState<string>('');
 
   useEffect(() => {
     if (!database) {
@@ -127,6 +128,7 @@ export default function Dashboard() {
           </div>
         )}
       </main>
+      <Chatbot liveData={liveData} historyData={historyData} />
     </div>
   );
 }
