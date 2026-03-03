@@ -1,7 +1,12 @@
 export interface SensorData {
-  soil_moisture: number;
+  moisture: number;
   temperature: number;
   humidity: number;
+  ec: number;
+  nitrogen: number;
+  phosphorus: number;
+  potassium: number;
+  ph: number;
   timestamp: number;
 }
 

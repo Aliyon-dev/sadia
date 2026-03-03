@@ -7,7 +7,7 @@ import { SensorData, HistoryData } from '@/types';
 import { MetricCard } from '@/components/MetricCard';
 import { RecommendationPanel } from '@/components/RecommendationPanel';
 import { HistoryChart } from '@/components/HistoryChart';
-import { Droplets, Thermometer, CloudRain, Clock } from 'lucide-react';
+import { Droplets, Thermometer, CloudRain, Clock, Zap } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 
 export default function Dashboard() {
@@ -21,11 +21,12 @@ export default function Dashboard() {
       return;
     }
 
-    const liveRef = ref(database, 'farms/farm1/live');
+    const liveRef = ref(database, 'sensor');
     const unsubscribeLive = onValue(liveRef, (snapshot) => {
       if (snapshot.exists()) {
         const data: SensorData = snapshot.val();
         setLiveData(data);
+        console.log('Live sensor data updated:', data);
         setLastUpdated(formatDistanceToNow(new Date(data.timestamp), { addSuffix: true }));
       }
     });
@@ -34,6 +35,7 @@ export default function Dashboard() {
     const unsubscribeHistory = onValue(historyRef, (snapshot) => {
       if (snapshot.exists()) {
         setHistoryData(snapshot.val());
+        console.log('History data updated:', snapshot.val());
       }
     });
 
@@ -53,9 +55,9 @@ export default function Dashboard() {
             </div>
             <h1 className="text-xl font-bold tracking-tight text-gray-900">Sadia</h1>
           </div>
-          <div className="flex items-center gap-2 text-sm text-gray-500 font-medium">
+          <div className={` ${liveData ? 'text-green-600' : 'text-red-600'} flex items-center gap-2 text-md text-gray-500 font-bold`}>
             <Clock className="w-4 h-4" />
-            {lastUpdated ? `Updated ${lastUpdated}` : 'Connecting...'}
+            {liveData ? "Connected" : "Disconnected"}
           </div>
         </div>
       </header>
@@ -71,7 +73,7 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <MetricCard
                 title="Soil Moisture"
-                value={liveData.soil_moisture}
+                value={liveData.moisture}
                 unit="%"
                 icon={Droplets}
               />
@@ -82,15 +84,33 @@ export default function Dashboard() {
                 icon={Thermometer}
               />
               <MetricCard
-                title="Humidity"
-                value={liveData.humidity}
-                unit="%"
+                title="pH"
+                value={liveData.ph}
+                unit=""
                 icon={CloudRain}
+              />
+                            <MetricCard
+                title="Nitrogen"
+                value={liveData.nitrogen}
+                unit="ppm"
+                icon={Zap}
+              />
+              <MetricCard
+                title="Phosphorus"
+                value={liveData.phosphorus}
+                unit="ppm"
+                icon={Zap}
+              />
+              <MetricCard
+                title="Potassium"
+                value={liveData.potassium}
+                unit="ppm"
+                icon={Zap}
               />
             </div>
 
             <RecommendationPanel
-              moisture={liveData.soil_moisture}
+              moisture={liveData.moisture}
               temperature={liveData.temperature}
             />
 
