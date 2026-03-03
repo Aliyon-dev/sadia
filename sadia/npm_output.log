@@ -1,0 +1,48 @@
+
+> sadia@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.1s
+ ○ Compiling / ...
+ ✓ Compiled / in 9s (732 modules)
+[2026-03-03T13:31:52.684Z]  @firebase/database: FIREBASE FATAL ERROR: Can't determine Firebase Database URL. Be sure to include  a Project ID when calling firebase.initializeApp().
+ ⨯ Error: FIREBASE FATAL ERROR: Can't determine Firebase Database URL. Be sure to include  a Project ID when calling firebase.initializeApp().
+    at eval (./lib/firebase.ts:21:80)
+    at (ssr)/./lib/firebase.ts (/app/sadia/.next/server/app/page.js:250:1)
+    at __webpack_require__ (/app/sadia/.next/server/webpack-runtime.js:33:42)
+    at eval (./app/page.tsx:9:71)
+    at (ssr)/./app/page.tsx (/app/sadia/.next/server/app/page.js:206:1)
+    at Object.__webpack_require__ [as require] (/app/sadia/.next/server/webpack-runtime.js:33:42)
+digest: "4031933728"
+ GET / 500 in 9973ms
+ ✓ Compiled in 968ms (335 modules)
+ ✓ Compiled in 452ms (700 modules)
+ ✓ Compiled in 255ms (335 modules)
+ ✓ Compiled / in 150ms (379 modules)
+[2026-03-03T13:33:07.264Z]  @firebase/database: FIREBASE FATAL ERROR: Can't determine Firebase Database URL. Be sure to include  a Project ID when calling firebase.initializeApp().
+Firebase database failed to initialize. Check environment variables. Error: FIREBASE FATAL ERROR: Can't determine Firebase Database URL. Be sure to include  a Project ID when calling firebase.initializeApp().
+    at fatal (webpack-internal:///(ssr)/./node_modules/@firebase/database/dist/node-esm/index.node.esm.js:373:11)
+    at repoManagerDatabaseFromApp (webpack-internal:///(ssr)/./node_modules/@firebase/database/dist/node-esm/index.node.esm.js:13578:13)
+    at Component.eval [as instanceFactory] (webpack-internal:///(ssr)/./node_modules/@firebase/database/dist/node-esm/index.node.esm.js:13850:16)
+    at Provider.getOrInitializeService (webpack-internal:///(ssr)/./node_modules/@firebase/component/dist/esm/index.esm.js:296:39)
+    at Provider.getImmediate (webpack-internal:///(ssr)/./node_modules/@firebase/component/dist/esm/index.esm.js:134:29)
+    at getDatabase (webpack-internal:///(ssr)/./node_modules/@firebase/database/dist/node-esm/index.node.esm.js:13725:93)
+    at eval (webpack-internal:///(ssr)/./lib/firebase.ts:24:78)
+    at (ssr)/./lib/firebase.ts (/app/sadia/.next/server/app/page.js:250:1)
+    at __webpack_require__ (/app/sadia/.next/server/webpack-runtime.js:33:42)
+    at eval (webpack-internal:///(ssr)/./app/page.tsx:9:71)
+    at (ssr)/./app/page.tsx (/app/sadia/.next/server/app/page.js:206:1)
+    at Object.__webpack_require__ [as require] (/app/sadia/.next/server/webpack-runtime.js:33:42)
+    at require (/app/sadia/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:40:20064)
+    at c (/app/sadia/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:97765)
+    at /app/sadia/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:113359
+    at /app/sadia/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:113446
+    at /app/sadia/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:113607
+    at /app/sadia/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:115358
+    at t (/app/sadia/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:115581)
+ GET / 200 in 430ms
+[?25h
