@@ -1,23 +1,40 @@
-import { CropStressResult, SustainabilityMetrics } from '@/types';
+import { CropStressResult, SustainabilityMetrics, Crop } from '@/types';
+
+// Default crop thresholds (when no crop is specified)
+const DEFAULT_OPTIMAL_MOISTURE = 50;
+const DEFAULT_BASE_TEMP = 25;
 
 /**
- * Calculates Crop Stress Index based on moisture and temperature.
+ * Calculates Crop Stress Index based on moisture, temperature, and crop preferences.
  *
  * Logic:
- * - Optimal soil moisture is ~50%.
- * - Moisture deficit = absolute difference from 50%.
- * - High temperatures (> 25°C) increase stress.
- * - Score is capped between 0 and 100.
+ * - Uses crop-specific optimal moisture range if crop is provided
+ * - Falls back to default thresholds if no crop
+ * - Moisture deviation is calculated from crop's preferred range
+ * - High temperatures (> crop's preferred max) increase stress
+ * - Score is capped between 0 and 100
  */
-export function calculateCropStress(moisture: number, temperature: number): CropStressResult {
-  const OPTIMAL_MOISTURE = 50;
-  const BASE_TEMP = 25;
+export function calculateCropStress(
+  moisture: number,
+  temperature: number,
+  crop?: Crop
+): CropStressResult {
+  // Get optimal moisture range from crop or use defaults
+  let optimalMoisture = DEFAULT_OPTIMAL_MOISTURE;
+  let baseTempThreshold = DEFAULT_BASE_TEMP;
 
-  // Calculate moisture deviation
-  const moistureDeviation = Math.abs(moisture - OPTIMAL_MOISTURE);
+  if (crop) {
+    // Use crop-specific thresholds
+    optimalMoisture =
+      (crop.preferredMoistureRange.min + crop.preferredMoistureRange.max) / 2;
+    baseTempThreshold = crop.preferredTempRange.max;
+  }
 
-  // Calculate temperature penalty (only if above 25°C)
-  const tempPenalty = temperature > BASE_TEMP ? (temperature - BASE_TEMP) * 2 : 0;
+  // Calculate moisture deviation from optimal
+  const moistureDeviation = Math.abs(moisture - optimalMoisture);
+
+  // Calculate temperature penalty (only if above base threshold)
+  const tempPenalty = temperature > baseTempThreshold ? (temperature - baseTempThreshold) * 2 : 0;
 
   // Calculate stress score (weighted)
   // Moisture deviation contributes up to 70%, temperature penalty up to 30%
@@ -37,22 +54,29 @@ export function calculateCropStress(moisture: number, temperature: number): Crop
 }
 
 /**
- * Calculates derived sustainability metrics based on current readings and stress.
+ * Calculates derived sustainability metrics based on current readings, stress, and crop.
  */
 export function calculateSustainabilityMetrics(
   stressScore: number,
-  moisture: number
+  moisture: number,
+  crop?: Crop
 ): SustainabilityMetrics {
-  // Water Efficiency: Higher when stress is low and moisture is near optimal without over-watering.
-  // We assume keeping moisture between 40-60 is highly efficient.
-  const moistureEfficiency = 100 - Math.abs(moisture - 50) * 2;
+  const optimalMoisture = crop
+    ? (crop.preferredMoistureRange.min + crop.preferredMoistureRange.max) / 2
+    : DEFAULT_OPTIMAL_MOISTURE;
+
+  // Water Efficiency: Higher when stress is low and moisture is near crop's optimal
+  const moistureEfficiency = 100 - Math.abs(moisture - optimalMoisture) * 2;
   const waterEfficiency = Math.max(0, Math.min(100, Math.round(moistureEfficiency)));
 
-  // Crop Health: Inversely proportional to stress score.
+  // Crop Health: Inversely proportional to stress score
   const cropHealth = Math.max(0, 100 - stressScore);
 
-  // Irrigation Necessity: Increases with stress score and low moisture.
-  const necessity = stressScore > 50 || moisture < 30 ? stressScore + (50 - moisture) : stressScore;
+  // Irrigation Necessity: Increases with stress score and low moisture
+  const necessity =
+    stressScore > 50 || moisture < (crop?.preferredMoistureRange.min || 30)
+      ? stressScore + (optimalMoisture - moisture)
+      : stressScore;
   const irrigationNecessity = Math.max(0, Math.min(100, Math.round(necessity)));
 
   return {

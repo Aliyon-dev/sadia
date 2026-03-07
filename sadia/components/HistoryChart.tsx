@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useMemo } from 'react';
 import {
   Chart as ChartJS,
@@ -13,7 +11,7 @@ import {
   Legend,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
-import { HistoryData } from '@/types';
+import { HistoryData, Crop } from '@/types';
 import { format } from 'date-fns';
 
 ChartJS.register(
@@ -29,6 +27,7 @@ ChartJS.register(
 
 interface HistoryChartProps {
   historyData: HistoryData | null;
+  crop?: Crop;
 }
 
 export function HistoryChart({ historyData }: HistoryChartProps) {

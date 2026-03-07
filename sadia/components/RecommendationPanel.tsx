@@ -2,16 +2,17 @@ import React from 'react';
 import { calculateCropStress, calculateSustainabilityMetrics } from '@/lib/irrigationLogic';
 import { Droplets, AlertTriangle, Leaf, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { CropStressResult } from '@/types';
+import { CropStressResult, Crop } from '@/types';
 
 interface RecommendationPanelProps {
   moisture: number;
   temperature: number;
+  crop?: Crop;
 }
 
-export function RecommendationPanel({ moisture, temperature }: RecommendationPanelProps) {
-  const stressResult = calculateCropStress(moisture, temperature);
-  const metrics = calculateSustainabilityMetrics(stressResult.score, moisture);
+export function RecommendationPanel({ moisture, temperature, crop }: RecommendationPanelProps) {
+  const stressResult = calculateCropStress(moisture, temperature, crop);
+  const metrics = calculateSustainabilityMetrics(stressResult.score, moisture, crop);
 
   const getStatusIcon = (status: CropStressResult['status']) => {
     switch (status) {
@@ -32,6 +33,12 @@ export function RecommendationPanel({ moisture, temperature }: RecommendationPan
           <Settings className="w-5 h-5 text-gray-400" />
           <h2 className="text-xl font-semibold text-gray-800">Irrigation Recommendation</h2>
         </div>
+
+        {crop && (
+          <p className="text-sm text-gray-600 bg-blue-50 p-3 rounded-lg">
+            Optimized for <span className="font-semibold text-blue-700">{crop.name}</span> • Moisture: {crop.preferredMoistureRange.min}–{crop.preferredMoistureRange.max}%
+          </p>
+        )}
 
         <div className={cn('p-6 rounded-xl flex items-center gap-4 border', stressResult.color.includes('green') ? 'border-green-200' : stressResult.color.includes('yellow') ? 'border-yellow-200' : 'border-red-200')}>
           <div className={cn('p-3 rounded-full', stressResult.color)}>
@@ -93,3 +100,4 @@ export function RecommendationPanel({ moisture, temperature }: RecommendationPan
     </div>
   );
 }
+

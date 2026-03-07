@@ -1,5 +1,7 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getDatabase } from 'firebase/database';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -14,7 +16,10 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
-// Handle case where config is empty (e.g. env vars not set during dev)
+// Initialize Auth
+export const auth = getAuth(app);
+
+// Initialize Realtime Database
 let database: ReturnType<typeof getDatabase> | undefined;
 try {
   database = getDatabase(app);
@@ -22,4 +27,12 @@ try {
   console.warn('Firebase database failed to initialize. Check environment variables.', error);
 }
 
-export { app, database };
+// Initialize Firestore
+let firestore: ReturnType<typeof getFirestore> | undefined;
+try {
+  firestore = getFirestore(app);
+} catch (error) {
+  console.warn('Firebase Firestore failed to initialize. Check environment variables.', error);
+}
+
+export { app, database, firestore };
