@@ -14,7 +14,19 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+// Default config to prevent Next.js build errors when env vars are missing
+const defaultConfig = {
+  apiKey: "dummy-api-key-for-build",
+  authDomain: "dummy-auth-domain.firebaseapp.com",
+  projectId: "dummy-project-id",
+  storageBucket: "dummy-project-id.appspot.com",
+  messagingSenderId: "1234567890",
+  appId: "1:1234567890:web:1234567890",
+};
+
+const app = !getApps().length ? initializeApp(
+  firebaseConfig.apiKey ? firebaseConfig : defaultConfig
+) : getApp();
 
 // Initialize Auth
 export const auth = getAuth(app);

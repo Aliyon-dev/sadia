@@ -6,6 +6,8 @@ import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { loadUserProfile } from '@/lib/firebaseHelpers';
 import Link from 'next/link';
+import { useAuth } from '@/lib/authContext';
+import { useEffect } from 'react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -13,6 +15,17 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const router = useRouter();
+  const { currentUser, userProfile, loading: authLoading } = useAuth();
+
+  useEffect(() => {
+    if (!authLoading && currentUser) {
+      if (userProfile?.onboardingCompleted) {
+        router.push('/');
+      } else {
+        router.push('/onboarding/connect-box');
+      }
+    }
+  }, [authLoading, currentUser, userProfile, router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
