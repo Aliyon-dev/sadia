@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { auth } from './firebase';
 import { User as FirebaseUser, onAuthStateChanged } from 'firebase/auth';
 import { User } from '../types';
+import { loadUserProfile } from './firebaseHelpers';
 
 interface AuthContextType {
   currentUser: FirebaseUser | null;
@@ -42,14 +43,19 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       try {
         setCurrentUser(user);
         if (user) {
-          // For now, create a basic user profile
-          // In a full implementation, you'd fetch from Firestore
-          setUserProfile({
-            userId: user.uid,
-            email: user.email || '',
-            createdAt: user.metadata.creationTime ? new Date(user.metadata.creationTime).getTime() : Date.now(),
-            onboardingCompleted: false, // Will be updated from Firestore
-          });
+          // Fetch from Firestore
+          const profile = await loadUserProfile(user.uid);
+          if (profile) {
+            setUserProfile(profile);
+          } else {
+            // Fallback for new users before profile is saved
+            setUserProfile({
+              userId: user.uid,
+              email: user.email || '',
+              createdAt: user.metadata.creationTime ? new Date(user.metadata.creationTime).getTime() : Date.now(),
+              onboardingCompleted: false,
+            });
+          }
         } else {
           setUserProfile(null);
         }

@@ -8,15 +8,34 @@ import { MetricCard } from '@/components/MetricCard';
 import { RecommendationPanel } from '@/components/RecommendationPanel';
 import { HistoryChart } from '@/components/HistoryChart';
 import { Chatbot } from '@/components/Chatbot';
-import { Droplets, Thermometer, CloudRain, Clock, Zap } from 'lucide-react';
+import { Droplets, Thermometer, CloudRain, Clock, Zap, LogOut } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+import { useAuth } from '@/lib/authContext';
+import { useRouter } from 'next/navigation';
+import { auth } from '@/lib/firebase';
+import { signOut } from 'firebase/auth';
 
 export default function Dashboard() {
+  const { currentUser, userProfile, loading } = useAuth();
+  const router = useRouter();
   const [liveData, setLiveData] = useState<SensorData | null>(null);
   const [historyData, setHistoryData] = useState<HistoryData | null>(null);
   const [, setLastUpdated] = useState<string>('');
 
   useEffect(() => {
+    if (!loading && !currentUser) {
+      router.push('/auth/login');
+    } else if (!loading && currentUser && userProfile && !userProfile.onboardingCompleted) {
+      router.push('/onboarding/connect-box');
+    }
+  }, [loading, currentUser, userProfile, router]);
+
+  useEffect(() => {
+    // Only subscribe to database if we are logged in and onboarding is completed
+    if (loading || !currentUser || !userProfile?.onboardingCompleted) {
+      return;
+    }
+
     if (!database) {
       console.error('Database not initialized. Ensure Firebase environment variables are set.');
       return;
@@ -44,7 +63,29 @@ export default function Dashboard() {
       unsubscribeLive();
       unsubscribeHistory();
     };
-  }, []);
+  }, [loading, currentUser, userProfile]);
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      router.push('/auth/login');
+    } catch (error) {
+      console.error('Failed to log out', error);
+    }
+  };
+
+  if (loading || !currentUser || !userProfile?.onboardingCompleted) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="animate-pulse flex flex-col items-center">
+          <div className="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4">
+            <Droplets className="w-6 h-6" />
+          </div>
+          <p className="text-lg font-medium text-gray-500">Loading your farm...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900 font-sans selection:bg-green-100">
@@ -56,9 +97,19 @@ export default function Dashboard() {
             </div>
             <h1 className="text-xl font-bold tracking-tight text-gray-900">Sadia</h1>
           </div>
-          <div className={` ${liveData ? 'text-green-600' : 'text-red-600'} flex items-center gap-2 text-md text-gray-500 font-bold`}>
-            <Clock className="w-4 h-4" />
-            {liveData ? "Connected" : "Disconnected"}
+          <div className="flex items-center gap-6">
+            <div className={` ${liveData ? 'text-green-600' : 'text-red-600'} flex items-center gap-2 text-md text-gray-500 font-bold`}>
+              <Clock className="w-4 h-4" />
+              {liveData ? "Connected" : "Disconnected"}
+            </div>
+            <button
+              onClick={handleLogout}
+              className="flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors"
+              title="Log out"
+            >
+              <LogOut className="w-4 h-4" />
+              Log out
+            </button>
           </div>
         </div>
       </header>
